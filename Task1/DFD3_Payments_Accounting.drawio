@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36" version="29.2.4">
+  <diagram id="DFD3" name="DFD-3 Оплата и бухучёт">
+    <mxGraphModel dx="1274" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b_patient" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Patient" vertex="1">
+          <mxGeometry height="80" width="60" x="370" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="b_cashier" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Cashier" vertex="1">
+          <mxGeometry height="80" width="60" x="10" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b_book" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Bookkeeper" vertex="1">
+          <mxGeometry height="90" width="80" x="10" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="b_tax" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Налоговая / страховые" vertex="1">
+          <mxGeometry height="100" width="110" x="345" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="b_pay" parent="1" style="shape=ellipse;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Оплата услуг" vertex="1">
+          <mxGeometry height="60" width="140" x="330" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="b_invoice" parent="1" style="shape=ellipse;fillColor=#f8cecc;strokeColor=#b85450;" value="Формирование счёта" vertex="1">
+          <mxGeometry height="70" width="170" x="800" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="b_anon" parent="1" style="shape=ellipse;fillColor=#f8cecc;strokeColor=#b85450;" value="Обезличивание данных в отчётности" vertex="1">
+          <mxGeometry height="80" width="230" x="285" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="b_kkm" parent="1" style="shape=datastore;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ККМ" vertex="1">
+          <mxGeometry height="40" width="100" x="350" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="b_1c" parent="1" style="shape=datastore;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="1C Бухгалтерия" vertex="1">
+          <mxGeometry height="50" width="160" x="320" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="be1" edge="1" parent="1" source="b_patient" style="endArrow=classic;strokeColor=#000000;" target="b_pay" value="FIN + иногда PII / ввод на кассе, без шифрования">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be2" edge="1" parent="1" source="b_cashier" style="endArrow=classic;strokeColor=#000000;" target="b_pay" value="операции кассира / авторизация по учётке">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be3" edge="1" parent="1" source="b_pay" style="endArrow=classic;strokeColor=#000000;" target="b_kkm" value="FIN + состав услуг / фискальный канал ККМ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be4" edge="1" parent="1" source="b_invoice" style="endArrow=classic;strokeColor=#000000;" target="b_kkm" value="FIN + PII (для актов) / локальная сеть, без шифрования">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be5" edge="1" parent="1" source="b_kkm" style="endArrow=classic;strokeColor=#000000;" target="b_1c" value="FIN операции / файлы/сеть, без шифрования">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be6" edge="1" parent="1" source="b_1c" style="endArrow=classic;strokeColor=#000000;" target="b_book" value="FIN + иногда PII / отчёты бухгалтера">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be7" edge="1" parent="1" source="b_1c" style="endArrow=classic;strokeColor=#000000;" target="b_anon" value="FIN + PII / формирование отчётов без стандарта деперсонализации">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be8" edge="1" parent="1" source="b_anon" style="endArrow=classic;strokeColor=#000000;" target="b_tax" value="агрегированные FIN / защищённый канал">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
